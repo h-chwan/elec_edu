@@ -49,7 +49,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <form id="questionForm">
 <input type="hidden" id="editId">
 <div class="grid">
-<div class="field"><label for="subject">과목</label><select id="subject"><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select></div>
+<div class="field"><label for="subject">과목</label><select id="subject"><option>전기이론</option><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select></div>
 <div class="field"><label for="kind">문제 유형</label><select id="kind"><option value="mcq">객관식</option><option value="short">주관식</option></select></div>
 <div class="field"><label for="year">출제 연도</label><input id="year" inputmode="numeric" placeholder="예: 2024"></div>
 <div class="field"><label for="round">회차 / 구분</label><input id="round" placeholder="예: 2회"></div>
@@ -69,19 +69,37 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </section>
 
 <section id="solve" class="tab hidden">
-<div class="panel"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">문제 풀이</h2><div class="toolbar"><select id="solveSubject" style="width:auto"><option value="">전체 과목</option><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select><select id="solveFilter" style="width:auto"><option value="all">전체 문제</option><option value="wrong">오답 문제</option><option value="unseen">미풀이 문제</option></select></div></div><div class="actions"><button onclick="startQuiz('all')">전체 랜덤 모의고사</button><button onclick="startQuiz('wrong')">오답 모의고사</button></div></div>
+<div class="panel"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">문제 풀이</h2><div class="toolbar"><select id="solveSubject" style="width:auto"><option value="">전체 과목</option><option>전기이론</option><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select><select id="solveFilter" style="width:auto"><option value="all">전체 문제</option><option value="wrong">오답 문제</option><option value="unseen">미풀이 문제</option></select></div></div><div class="actions"><button onclick="startQuiz('all')">전체 랜덤 모의고사</button><button onclick="startQuiz('wrong')">오답 모의고사</button></div></div>
 <div id="quizBar" class="panel hidden"><div class="toolbar" style="justify-content:space-between"><strong id="quizProgress"></strong><button class="ghost" onclick="endQuiz()">모의고사 종료</button></div></div>
 <div id="solveArea"></div>
 </section>
 
 <section id="list" class="tab hidden">
-<div class="panel"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">문제 관리</h2><input id="search" placeholder="문제 검색" style="max-width:230px"></div><div class="toolbar" style="margin-top:12px"><select id="listSubject" style="max-width:220px"><option value="">전체 과목</option><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select><select id="listStatus" style="max-width:180px"><option value="all">전체 상태</option><option value="wrong">오답 있음</option><option value="unseen">미풀이</option></select></div></div>
+<div class="panel"><div class="toolbar" style="justify-content:space-between"><h2 style="margin:0">문제 관리</h2><input id="search" placeholder="문제 검색" style="max-width:230px"></div><div class="toolbar" style="margin-top:12px"><select id="listSubject" style="max-width:220px"><option value="">전체 과목</option><option>전기이론</option><option>전기자기학</option><option>전력공학</option><option>전기기기</option><option>회로이론 및 제어공학</option><option>전기설비기술기준</option><option>기타</option></select><select id="listStatus" style="max-width:180px"><option value="all">전체 상태</option><option value="wrong">오답 있음</option><option value="unseen">미풀이</option></select></div></div>
 <div class="panel" id="listArea"></div>
 </section>
 
 <section id="stats" class="tab hidden"><div class="panel"><h2>학습 통계</h2><div id="statsArea"></div></div></section>
 <section id="backup" class="tab hidden">
-<div class="panel"><h2>데이터 백업 및 복원</h2><p>앱 자체 백업 JSON뿐 아니라 제미나이에서 만든 문제 배열 JSON도 가져올 수 있습니다.</p><div class="actions"><button class="primary" onclick="exportData()">백업 파일 다운로드</button><label class="ghost" style="padding:10px 14px;border-radius:10px;cursor:pointer">백업 파일 가져오기 <input type="file" id="importFile" accept=".json,application/json" hidden></label></div><p class="muted">다른 기기에서 이 파일을 가져오면 동일한 문제 데이터를 사용할 수 있습니다. 가져올 때 기존 문제에 추가하거나 전체 교체할 수 있습니다. 제미나이 JSON의 subjectName, options, answerLabel, explanation, examHistory 형식을 자동 변환합니다.</p><div class="notice">주의: 이 파일에는 등록한 문제와 사진이 포함될 수 있으므로 개인적으로 안전하게 보관하세요.</div></div>
+<div class="panel">
+  <h2>서버/저장소 JSON 문제 데이터 밀어넣기</h2>
+  <p class="muted">저장소에 올려둔 10개 단위 기출문제 JSON 파일을 선택해 바로 불러올 수 있습니다.</p>
+  <div class="grid" style="grid-template-columns: 2fr 1fr; align-items: flex-end;">
+    <div class="field" style="margin:0">
+      <label for="jsonSelect">가져올 JSON 파일 선택 / 입력</label>
+      <input id="jsonSelect" list="jsonPresetList" placeholder="예: data/part1.json 또는 파일명을 선택하세요">
+      <datalist id="jsonPresetList">
+        <option value="data/part1.json">전기이론 1~10번 (part1.json)</option>
+        <option value="data/part2.json">전기이론 11~20번 (part2.json)</option>
+      </datalist>
+    </div>
+    <div class="actions" style="margin:0">
+      <button class="primary" onclick="loadExternalJson(false)">데이터 덧붙이기 (병합)</button>
+      <button class="danger" onclick="loadExternalJson(true)">기존 데이터 덮어쓰기</button>
+    </div>
+  </div>
+</div>
+<div class="panel"><h2>데이터 백업 및 복원</h2><p>문제, 보기, 정답, 해설, 풀이 기록, 첨부 사진을 JSON 파일로 백업할 수 있습니다.</p><div class="actions"><button class="primary" onclick="exportData()">백업 파일 다운로드</button><label class="ghost" style="padding:10px 14px;border-radius:10px;cursor:pointer">백업 파일 가져오기 <input type="file" id="importFile" accept=".json,application/json" hidden></label></div><p class="muted">다른 기기에서 이 파일을 가져오면 동일한 문제 데이터를 사용할 수 있습니다. 가져오기는 기존 데이터를 합치는 방식이 아니라 전체 교체 방식입니다.</p><div class="notice">주의: 이 파일에는 등록한 문제와 사진이 포함될 수 있으므로 개인적으로 안전하게 보관하세요.</div></div>
 <div class="panel"><h2>저장 데이터 초기화</h2><p class="muted">모든 문제와 학습 기록을 삭제합니다. 실행 전 반드시 백업하세요.</p><button class="danger" onclick="clearAll()">전체 데이터 삭제</button></div>
 </section>
 <footer>전기기사 오답노트 · 개인 학습용 · 데이터는 이 브라우저에 저장됩니다.</footer>
@@ -112,6 +130,54 @@ if(!q.question){alert('문제 내용을 입력해 주세요.');return}if(old){qu
 function editQuestion(id){let q=questions.find(x=>x.id===id);if(!q)return;showTab('add');$('editId').value=q.id;$('formTitle').textContent='문제 수정';$('subject').value=q.subject;$('kind').value=q.kind;$('year').value=q.year;$('round').value=q.round;$('question').value=q.question;$('explanation').value=q.explanation;$('shortAnswer').value=q.kind==='short'?q.answer:'';makeChoiceInputs(q.choices.length?q.choices:['','','',''],q.kind==='mcq'?q.answer:0);setKind();pendingImages=[...(q.images||[])];renderImagePreview()}
 function removeQuestion(id){if(confirm('이 문제를 삭제할까요?')){questions=questions.filter(q=>q.id!==id);save()}}
 function record(q,ok){q.attempts=(q.attempts||0)+1;if(ok)q.correctCount=(q.correctCount||0)+1;else q.wrongCount=(q.wrongCount||0)+1;q.lastResult=ok?'correct':'wrong';q.lastAt=Date.now();save()}
+function normalizeQuestion(item){
+  return {
+    id: item.id || uid(),
+    subject: item.subjectName || item.subject || '기타',
+    kind: item.kind || 'mcq',
+    year: item.year || (item.examHistory && item.examHistory[0] ? item.examHistory[0].split('년')[0] : ''),
+    round: item.round || (item.examHistory && item.examHistory[0] ? (item.examHistory[0].split('년')[1] || '').trim() : ''),
+    question: item.question || '',
+    choices: item.choices || item.options || [],
+    answer: item.answer != null ? item.answer : 0,
+    explanation: item.explanation || '',
+    images: item.images || [],
+    attempts: item.attempts || 0,
+    correctCount: item.correctCount || 0,
+    wrongCount: item.wrongCount || 0,
+    lastResult: item.lastResult || null,
+    created: item.created || Date.now()
+  };
+}
+async function loadExternalJson(overwrite=false){
+  let path = $('jsonSelect').value.trim();
+  if(!path){ alert('JSON 파일 경로나 이름을 입력해 주세요.'); return; }
+  try {
+    let res = await fetch(path);
+    if(!res.ok) throw new Error('파일을 찾을 수 없습니다. (HTTP '+res.status+')');
+    let rawData = await res.json();
+    let items = Array.isArray(rawData) ? rawData : (rawData.questions || []);
+    if(!items.length){ alert('유효한 문제 데이터가 없습니다.'); return; }
+    let normalized = items.map(normalizeQuestion);
+    if(overwrite){
+      if(!confirm(`기존 데이터를 삭제하고 ${normalized.length}개 문제를 새로 덮어쓸까요?`)) return;
+      questions = normalized;
+    } else {
+      let existIds = new Set(questions.map(q => q.id));
+      let added = 0;
+      normalized.forEach(q => {
+        if(!existIds.has(q.id)){ questions.push(q); added++; }
+        else { questions.push({...q, id: uid()}); added++; }
+      });
+      alert(`${added}개의 문제를 성공적으로 추가했습니다!`);
+    }
+    save();
+    renderAll();
+    showTab('list');
+  } catch(err) {
+    alert('JSON 데이터를 가져오는 데 실패했습니다: ' + err.message);
+  }
+}
 function questionHTML(q,idx,showAnswer=false){let answered=!!reveal[q.id],chosen=reveal[q.id]?.chosen;let choices=q.kind==='mcq'?`<div class="choices">${q.choices.map((v,i)=>`<button class="choice ${answered&&i===q.answer?'correct':''} ${answered&&chosen===i&&i!==q.answer?'wrong':''}" ${answered?'disabled':''} onclick="answerMCQ('${q.id}',${i})">${i+1}. ${esc(v)}</button>`).join('')}</div>`:`<div class="field"><input id="ans_${q.id}" placeholder="정답을 입력하세요" ${answered?'disabled':''}><button style="margin-top:8px" ${answered?'disabled':''} onclick="answerShort('${q.id}')">정답 확인</button></div>`;
 let images=(q.images||[]).length?`<div class="thumbs">${q.images.map(s=>`<img src="${s}">`).join('')}</div>`:'';let fb=answered?`<div class="feedback ${reveal[q.id].ok?'ok':'no'}"><strong>${reveal[q.id].ok?'정답입니다!':'오답입니다.'}</strong><div>정답: ${q.kind==='mcq'?Number(q.answer)+1+'번 · '+esc(q.choices[q.answer]):esc(q.answer)}</div>${q.explanation?`<p>${esc(q.explanation).replace(/\n/g,'<br>')}</p>`:''}</div>`:'';return `<article class="question-card"><div class="qmeta"><span class="pill">${esc(q.subject)}</span>${q.year?`<span>${esc(q.year)}년</span>`:''}${q.round?`<span>${esc(q.round)}</span>`:''}<span>${q.kind==='mcq'?'객관식':'주관식'}</span><span>풀이 ${q.attempts||0}회</span></div><div class="qtext">${idx!=null?`<b>${idx+1}. </b>`:''}${esc(q.question)}</div>${images}${choices}${fb}<div class="actions"><button class="ghost" onclick="toggleExplanation('${q.id}')">해설 ${q.explanation?'보기/숨기기':'없음'}</button><button class="ghost" onclick="editQuestion('${q.id}')">수정</button></div><div id="extra_${q.id}" class="feedback hidden">${esc(q.explanation||'등록된 해설이 없습니다.').replace(/\n/g,'<br>')}</div></article>`}
 function toggleExplanation(id){$('extra_'+id)?.classList.toggle('hidden')}
@@ -126,82 +192,10 @@ function renderList(){let term=$('search').value.toLowerCase(),sub=$('listSubjec
 $('search').addEventListener('input',renderList);$('listSubject').addEventListener('change',renderList);$('listStatus').addEventListener('change',renderList);
 function solveOne(id){quiz={ids:[id]};reveal={};showTab('solve')}
 function renderStats(){let attempts=questions.reduce((s,q)=>s+(q.attempts||0),0),correct=questions.reduce((s,q)=>s+(q.correctCount||0),0);let subs=[...new Set(questions.map(q=>q.subject))];$('statsArea').innerHTML=`<div class="stats"><div class="stat"><strong>${attempts}</strong><span>총 풀이 횟수</span></div><div class="stat"><strong>${correct}</strong><span>정답 횟수</span></div><div class="stat"><strong>${attempts?Math.round(correct/attempts*100):0}%</strong><span>누적 정답률</span></div><div class="stat"><strong>${questions.filter(q=>(q.wrongCount||0)>0).length}</strong><span>오답 경험 문제</span></div></div>`+subs.map(s=>{let qs=questions.filter(q=>q.subject===s),a=qs.reduce((n,q)=>n+(q.attempts||0),0),c=qs.reduce((n,q)=>n+(q.correctCount||0),0);return `<div class="listrow"><div><b>${esc(s)}</b><div class="muted">${qs.length}문제 · 풀이 ${a}회</div></div><b>${a?Math.round(c/a*100):0}%</b></div>`}).join('')}
-
-function refreshSubjectOptions(){
-  const known=['전기자기학','전력공학','전기기기','회로이론 및 제어공학','전기설비기술기준','기타'];
-  const all=[...new Set([...known,...questions.map(q=>q.subject).filter(Boolean)])];
-  ['subject','solveSubject','listSubject'].forEach(id=>{
-    const el=$(id); if(!el)return;
-    const selected=el.value;
-    const first=id==='subject'?null:'<option value="">전체 과목</option>';
-    el.innerHTML=(first||'')+all.map(s=>`<option>${esc(s)}</option>`).join('');
-    if(selected)el.value=selected;
-  });
-}
-
-function renderAll(){refreshSubjectOptions();let total=questions.length,attempts=questions.reduce((s,q)=>s+(q.attempts||0),0),correct=questions.reduce((s,q)=>s+(q.correctCount||0),0),wrong=questions.reduce((s,q)=>s+(q.wrongCount||0),0);$('totalN').textContent=total;$('solvedN').textContent=questions.filter(q=>(q.attempts||0)>0).length;$('wrongN').textContent=wrong;$('rateN').textContent=(attempts?Math.round(correct/attempts*100):0)+'%';let subs=[...new Set(questions.map(q=>q.subject))];$('subjectSummary').innerHTML=subs.length?subs.map(s=>`<div class="listrow"><span>${esc(s)}</span><b>${questions.filter(q=>q.subject===s).length}문제</b></div>`).join(''):'아직 등록된 문제가 없습니다.';if(!$('list').classList.contains('hidden'))renderList();if(!$('solve').classList.contains('hidden'))renderSolve();if(!$('stats').classList.contains('hidden'))renderStats()}
+function renderAll(){let total=questions.length,attempts=questions.reduce((s,q)=>s+(q.attempts||0),0),correct=questions.reduce((s,q)=>s+(q.correctCount||0),0),wrong=questions.reduce((s,q)=>s+(q.wrongCount||0),0);$('totalN').textContent=total;$('solvedN').textContent=questions.filter(q=>(q.attempts||0)>0).length;$('wrongN').textContent=wrong;$('rateN').textContent=(attempts?Math.round(correct/attempts*100):0)+'%';let subs=[...new Set(questions.map(q=>q.subject))];$('subjectSummary').innerHTML=subs.length?subs.map(s=>`<div class="listrow"><span>${esc(s)}</span><b>${questions.filter(q=>q.subject===s).length}문제</b></div>`).join(''):'아직 등록된 문제가 없습니다.';if(!$('list').classList.contains('hidden'))renderList();if(!$('solve').classList.contains('hidden'))renderSolve();if(!$('stats').classList.contains('hidden'))renderStats()}
 function exportData(){let blob=new Blob([JSON.stringify({app:'electrician_wrong_note',version:1,exportedAt:new Date().toISOString(),questions},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='전기기사_오답노트_백업_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
 $('exportTop').onclick=exportData;
-
-function parseAnswerLabel(label, options){
-  if(label==null)return null;
-  const s=String(label).trim();
-  const circled={'①':0,'②':1,'③':2,'④':3,'⑤':4,'⑥':5};
-  if(s in circled && circled[s] < options.length)return circled[s];
-  const m=s.match(/[1-6]/);
-  if(m){const n=Number(m[0]);if(n>=1&&n<=options.length)return n-1;}
-  return null;
-}
-function normalizeImportedQuestion(raw, index){
-  const options=Array.isArray(raw.options)?raw.options:(Array.isArray(raw.choices)?raw.choices:[]);
-  const isMcq=options.length>0;
-  let answer=isMcq?parseAnswerLabel(raw.answerLabel,options):null;
-  if(isMcq && answer===null){
-    const n=Number(raw.answer);
-    if(Number.isInteger(n) && n>=0 && n<options.length) answer=n;
-    else if(Number.isInteger(n) && n>=1 && n<=options.length) answer=n-1;
-  }
-  if(isMcq && answer===null) throw new Error(`문제 ${index+1}: 정답 번호를 판독할 수 없습니다.`);
-  const subject=raw.subjectName||raw.subject||raw.subjectId||'기타';
-  return {
-    id:String(raw.id||uid()), subject:String(subject),
-    kind:isMcq?'mcq':'short',
-    year:String(raw.year||raw.examYear||''),
-    round:String(raw.round||raw.examRound||''),
-    question:String(raw.question||raw.content||''),
-    choices:options.map(x=>String(x)),
-    answer:isMcq?answer:String(raw.answer??raw.answerText??''),
-    explanation:String(raw.explanation||raw.solution||''),
-    images:Array.isArray(raw.images)?raw.images:[],
-    attempts:Number(raw.attempts||0), correctCount:Number(raw.correctCount||0),
-    wrongCount:Number(raw.wrongCount||0), lastResult:raw.lastResult||null,
-    created:raw.created||Date.now(),
-    examHistory:Array.isArray(raw.examHistory)?raw.examHistory:[],
-    hasDiagram:!!raw.hasDiagram,
-    sourceId:raw.id||null, number:raw.number??null
-  };
-}
-$('importFile').addEventListener('change',async e=>{
-  let f=e.target.files[0];if(!f)return;
-  try{
-    let d=JSON.parse(await f.text());
-    let arr=Array.isArray(d)?d:(Array.isArray(d.questions)?d.questions:null);
-    if(!arr)throw Error('JSON 최상위는 문제 배열이거나 questions 배열이어야 합니다.');
-    let normalized=arr.map(normalizeImportedQuestion);
-    let choice=confirm(`JSON에서 ${normalized.length}개 문제를 읽었습니다.\\n\\n확인: 기존 문제에 추가\\n취소: 기존 데이터를 교체`);
-    if(choice){
-      const existing=new Set(questions.map(q=>q.id));
-      normalized.forEach(q=>{if(existing.has(q.id))q.id=uid()});
-      questions=[...normalized,...questions];
-    }else{
-      if(!confirm('현재 등록된 문제를 모두 교체할까요?'))return;
-      questions=normalized;
-    }
-    save();alert(`${normalized.length}개 문제를 가져왔습니다.`);
-  }catch(err){alert('가져오기에 실패했습니다: '+(err.message||'JSON 형식을 확인해 주세요.'))}
-  e.target.value='';
-});
-
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.questions;if(!Array.isArray(arr))throw Error();if(!confirm(`백업의 ${arr.length}개 문제로 현재 데이터를 교체할까요?`))return;questions=arr.map(normalizeQuestion);save();alert('복원했습니다.')}catch(err){alert('올바른 백업 JSON 파일이 아닙니다.')}e.target.value=''});
 function clearAll(){if(confirm('정말 모든 문제와 학습 기록을 삭제할까요?')){questions=[];save();reveal={};quiz=null;alert('삭제했습니다.')}}
 load();renderAll();
 </script>
